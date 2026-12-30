@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Oakwood Notices</title>
+</head>
+<body>
+
+<h1>Oakwood Boarding Institute</h1>
+
+<h2>Latest Notices</h2>
+
+<button onclick="loadNotices()">Load Notices</button>
+
+<div id="noticeResult"></div>
+
+<script>
+
+function loadNotices() {
+
+    fetch("notices_api.php")
+    .then(response => response.json())
+    .then(data => {
+
+        let output = "";
+
+        data.forEach(function(notice) {
+
+            output += "<h3>" + notice.title + "</h3>";
+            output += "<p>" + notice.description + "</p>";
+            output += "<p>Date: " + notice.notice_date + "</p>";
+            output += "<hr>";
+
+        });
+
+        document.getElementById("noticeResult").innerHTML = output;
+
+    })
+    .catch(error => {
+        document.getElementById("noticeResult").innerHTML =
+            "Error loading notices!";
+    });
+
+}
+
+</script>
+
+</body>
+</html>

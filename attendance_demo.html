@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Oakwood Attendance</title>
+</head>
+<body>
+
+<h1>Oakwood Boarding Institute</h1>
+
+<h2>Student Attendance</h2>
+
+<button onclick="loadAttendance()">Load Attendance</button>
+
+<div id="attendanceResult"></div>
+
+<script>
+
+function loadAttendance() {
+
+    fetch("attendance_api.php")
+    .then(response => response.json())
+    .then(data => {
+
+        let output = "";
+
+        data.forEach(function(item) {
+
+            output += "<h3>Student: " + item.student_name + "</h3>";
+            output += "<p>Date: " + item.attendance_date + "</p>";
+            output += "<p>Status: " + item.status + "</p>";
+            output += "<hr>";
+
+        });
+
+        document.getElementById("attendanceResult").innerHTML = output;
+
+    })
+    .catch(error => {
+        document.getElementById("attendanceResult").innerHTML =
+            "Error loading attendance!";
+    });
+
+}
+
+</script>
+
+</body>
+</html>

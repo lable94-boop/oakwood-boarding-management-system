@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Oakwood Student Fees</title>
+    <meta charset="UTF-8">
+    <style>
+        body {
+            font-family: Arial;
+            background: #f2f4f8;
+            padding: 30px;
+        }
+
+        h1 {
+            color: #102542;
+            text-align: center;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        th, td {
+            border: 1px solid #ccc;
+            padding: 12px;
+            text-align: center;
+        }
+
+        th {
+            background: #102542;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Student Fees Record</h1>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Student Name</th>
+                <th>Tuition Fee</th>
+                <th>Hostel Fee</th>
+                <th>Mess Fee</th>
+                <th>Payment Status</th>
+            </tr>
+        </thead>
+
+        <tbody id="feesData"></tbody>
+    </table>
+
+    <script>
+        fetch("fees_api.php")
+            .then(response => response.json())
+            .then(data => {
+                let output = "";
+
+                if (data.length === 0) {
+                    output = "<tr><td colspan='5'>No fees records found.</td></tr>";
+                } else {
+                    data.forEach(fee => {
+                        output += `
+                            <tr>
+                                <td>${fee.student_name}</td>
+                                <td>Rs. ${fee.tuition_fee}</td>
+                                <td>Rs. ${fee.hostel_fee}</td>
+                                <td>Rs. ${fee.mess_fee}</td>
+                                <td>${fee.payment_status}</td>
+                            </tr>
+                        `;
+                    });
+                }
+
+                document.getElementById("feesData").innerHTML = output;
+            })
+            .catch(error => {
+                document.getElementById("feesData").innerHTML =
+                    "<tr><td colspan='5'>Error loading fees.</td></tr>";
+            });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admissions - Oakwood Boarding Institute</title>
+</head>
+
+<body>
+
+    <header>
+        <h1>Admissions</h1>
+        <p>Welcome to Oakwood Boarding Institute, Murree</p>
+    </header>
+
+    <nav>
+        <a href="index.html">Home</a> |
+        <a href="about.html">About Hostel Life</a> |
+        <a href="admission.html">Admissions</a>
+    </nav>
+
+    <main>
+
+        <section>
+            <h2>Admissions Open 2027</h2>
+
+            <p>
+                Admissions are open for students from
+                Class 5th to Class 10th.
+                Join Oakwood Boarding Institute for quality
+                education and a better future.
+            </p>
+        </section>
+
+        <section>
+            <h2>Admission Requirements</h2>
+
+            <ul>
+                <li>Student Birth Certificate</li>
+                <li>Previous School Result Card</li>
+                <li>Student Passport Size Photographs</li>
+                <li>Parent or Guardian CNIC Copy</li>
+                <li>Medical Certificate</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Contact Information</h2>
+
+            <p>Location: Murree, Pakistan</p>
+            <p>Office: Oakwood Boarding Institute</p>
+            <p>Email: info@oakwood.edu.pk</p>
+
+        </section>
+
+        <section>
+    <h2>Student Admission Form</h2>
+
+    <form action="database/save_student.php" method="POST">
+
+        <label>Student Name:</label><br>
+        <input type="text" name="student_name" required>
+        <br><br>
+
+        <label>Student Age:</label><br>
+        <input type="number" name="student_age" min="8" max="18" required>
+        <br><br>
+
+        <label>Select Class:</label><br>
+        <select name="student_class" required>
+    <option value="">Select Class</option>
+    <option value="5th">5th</option>
+    <option value="6th">6th</option>
+    <option value="7th">7th</option>
+    <option value="8th">8th</option>
+    <option value="9th">9th</option>
+    <option value="10th">10th</option>
+</select>
+        <br><br>
+
+        <label>Previous School:</label><br>
+        <input type="text" name="previous_school" required>
+        <br><br>
+
+        <label>Select Hostel:</label><br>
+        <input type="radio" name="hostel" value="A" required> Hostel A
+        <input type="radio" name="hostel" value="B"> Hostel B
+        <br><br>
+
+        <label>Parent Name:</label><br>
+        <input type="text" name="parent_name" required>
+        <br><br>
+
+        <label>Parent Phone:</label><br>
+        <input type="tel" name="parent_phone" required>
+        <br><br>
+
+        <label>Medical History:</label><br>
+        <textarea name="medical_history" rows="4"></textarea>
+        <br><br>
+
+        <label>Password:</label><br>
+        <input type="password" name="password" required>
+        <br><br>
+        <input type="hidden" name="test" value="yes">
+
+        <button type="submit">Submit Admission</button>
+</form>
+</section>
+
+        </section>  <!-- Contact Information ka end -->
+
+    <h2>Welcome to Oakwood Boarding Institute</h2>
+    <p>Watch our school introduction video.</p>
+
+    <iframe
+        width="560"
+        height="315"
+        src="https://www.youtube.com/embed/ScMzIvxBSi4"
+        title="School Introduction Video"
+        allowfullscreen>
+    </iframe>
+</section>
+
+<section>
+    <h2>Our Location - Murree</h2>
+
+    <iframe
+        src="https://maps.google.com/maps?q=Murree%20Pakistan&t=&z=13&ie=UTF8&iwloc=&output=embed"
+        width="560"
+        height="350"
+        allowfullscreen>
+    </iframe>
+</section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Oakwood Boarding Institute</p>
+    </footer>
+</body>
+</html>

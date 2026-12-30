@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Oakwood AJAX System</title>
+</head>
+<body>
+
+<h1>Oakwood Boarding Institute</h1>
+
+<h2>Weekly Mess Menu</h2>
+
+<button onclick="loadMessMenu()">Load Mess Menu</button>
+
+<div id="messResult"></div>
+
+<script>
+
+function loadMessMenu() {
+
+    fetch("mess_menu_api.php")
+    .then(function(response) {
+        return response.json();
+    })
+    .then(function(data) {
+
+        let output = "";
+
+        data.forEach(function(item) {
+
+            output += "<h3>" + item.day_name + "</h3>";
+            output += "<p>Breakfast: " + item.breakfast + "</p>";
+            output += "<p>Lunch: " + item.lunch + "</p>";
+            output += "<p>Dinner: " + item.dinner + "</p>";
+            output += "<hr>";
+
+        });
+
+        document.getElementById("messResult").innerHTML = output;
+
+    })
+    .catch(function(error) {
+        document.getElementById("messResult").innerHTML =
+            "Error loading menu: " + error;
+    });
+
+}
+
+</script>
+
+</body>
+</html>
